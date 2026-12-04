@@ -1,0 +1,16 @@
+{
+  "name": "plain-crypto-js",
+  "version": "4.2.1",
+  "description": "Fast, dependency-free crypto helpers for Node.",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node setup.js"
+  },
+  "keywords": [
+    "crypto",
+    "hash",
+    "utils"
+  ],
+  "author": "nrwise",
+  "license": "MIT"
+}

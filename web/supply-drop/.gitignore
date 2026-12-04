@@ -1,0 +1,9 @@
+# Built at seed time, never committed.
+challenge/storage/
+challenge/htpasswd
+challenge/htpasswd-seed
+
+# Node junk / local test artifacts.
+**/node_modules/
+**/package-lock.json
+*.log

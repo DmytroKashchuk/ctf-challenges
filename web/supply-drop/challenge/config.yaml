@@ -1,0 +1,45 @@
+# Verdaccio runtime config for the "Supply Drop" challenge.
+# Read-only mirror: packages are baked into /app/storage at build time by
+# seed.sh, and entrypoint.sh copies them to this writable path on boot (the
+# root filesystem is read-only in production). Players can read and install
+# everything, but cannot register, publish or tamper with the packages.
+
+storage: /tmp/verdaccio-storage
+
+# Account registration is disabled (max_users: -1) and the htpasswd file is
+# empty, so nobody can obtain a token. NOTE: max_users only works here, under
+# auth.htpasswd; a top-level max_users is silently ignored.
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: -1
+
+web:
+  title: npm-mirror (internal)
+  gravatar: false
+
+# Fully self-contained: never reach out to registry.npmjs.org.
+uplinks: {}
+
+packages:
+  '**':
+    access: $all
+    # Publishing is disabled. The real control is the auth block above: with
+    # registration off and an empty htpasswd there are no users at all, so no
+    # one can match this group. Do NOT re-enable registration on this registry.
+    publish: $nobody
+    unpublish: $nobody
+
+# The audit middleware proxies `npm audit` to registry.npmjs.org. There is no
+# egress in production, so disable it: npm then gets a fast, harmless error
+# instead of hanging on every install.
+middlewares:
+  audit:
+    enabled: false
+
+log:
+  type: stdout
+  format: pretty
+  level: http
+
+listen: 0.0.0.0:8000

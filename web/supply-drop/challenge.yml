@@ -1,0 +1,33 @@
+version: "0.1"
+id: supply-drop
+name: Supply Drop
+author: Dmytro Kashchuk
+category: Web
+value: 500
+type: dynamic
+extra:
+    initial: 500
+    decay: 100
+    minimum: 50
+state: visible
+description: |
+  Our team mirrors its npm packages on a private registry so builds don't depend on the public internet. Lately one install has been... chatty.
+
+  `my-app` depends on exactly one package: `axios`. Point npm at our registry, install it in a throwaway directory, and see what actually ends up on your machine. One of those packages brought a friend, and the friend left a note.
+
+  Registry: the connection info below. Nothing here needs the public npm registry.
+
+  Heads-up: everything served here is harmless — the "malware" only prints a string. But treat it like the real thing: install in a scratch directory (a container or VM), not somewhere you care about.
+
+# attribution: Written by Dmytro Kashchuk # Optional. Shown to players in CTFd; Markdown links allowed
+
+connection_info: https://supply-drop.tuctf.com
+
+files:
+  - dist/supply-drop.zip
+
+tags:
+  - Easy
+
+flags:
+  - TUCTF{a_s1ngl3_p0st1nst4ll_0wns_th3_wh0l3_tr33}

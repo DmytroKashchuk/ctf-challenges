@@ -1,0 +1,19 @@
+{
+  "name": "axios",
+  "version": "1.14.0",
+  "description": "Promise based HTTP client for the browser and node.js",
+  "main": "lib/axios.js",
+  "scripts": {
+    "test": "echo \"no tests in this mirror\""
+  },
+  "dependencies": {},
+  "keywords": [
+    "xhr",
+    "http",
+    "ajax",
+    "promise",
+    "node"
+  ],
+  "author": "Matt Zabriskie",
+  "license": "MIT"
+}

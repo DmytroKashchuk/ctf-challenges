@@ -1,0 +1,28 @@
+# Verdaccio config used ONLY while seeding packages into ./storage (build time).
+# Registers a throwaway publisher account on loopback so seed.sh can push the
+# packages. This config and the htpasswd it creates are never used at runtime.
+
+storage: ./storage
+
+auth:
+  htpasswd:
+    file: ./htpasswd-seed
+    max_users: 1000
+
+web:
+  enable: false
+
+uplinks: {}
+
+packages:
+  '**':
+    access: $all
+    publish: $authenticated
+    unpublish: $authenticated
+
+log:
+  type: stdout
+  format: pretty
+  level: warn
+
+listen: 127.0.0.1:4873

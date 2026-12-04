@@ -1,0 +1,23 @@
+# Local testing environment for the Supply Drop challenge.
+#
+#   docker compose up -d --build
+#   # then, in a scratch dir with a package.json that depends on axios:
+#   npm install --registry http://localhost:8000
+#   docker compose down
+#
+# Mirrors production constraints: non-root user, read-only root filesystem,
+# writable /tmp only (entrypoint.sh copies the registry storage there).
+
+services:
+  supply-drop:
+    container_name: supply-drop
+    restart: always
+    build:
+      # The flag is read from challenge.yml at build time, same as in CI.
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp

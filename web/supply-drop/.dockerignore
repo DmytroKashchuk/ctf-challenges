@@ -1,0 +1,8 @@
+**/node_modules
+challenge/storage
+challenge/htpasswd
+challenge/htpasswd-seed
+challenge/handout
+dist
+solution
+README.md
